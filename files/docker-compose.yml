@@ -23,25 +23,29 @@ services:
     secrets:
       - source: shibboleth_attribute_map_xml
         target: /etc/shibboleth/attribute-map.xml
-        mode: 0440
+        mode: 0444
       - source: shibboleth_metadata_xml
         target: /etc/shibboleth/metadata.xml
-        mode: 0440
+        mode: 0444
       - source: shibboleth_shibboleth2_xml
         target: /etc/shibboleth/shibboleth2.xml
         mode: 0755
       - source: shibboleth_sp_encrypt_cert
         target: /etc/shibboleth/sp_encrypt_cert.pem
-        mode: 0440
+        mode: 0444
       - source: shibboleth_sp_encrypt_key
         target: /etc/shibboleth/sp_encrypt_key.pem
-        mode: 0440
+        uid: "899"
+        gid: "899"
+        mode: 0400
       - source: shibboleth_sp_signing_cert
         target: /etc/shibboleth/sp_signing_cert.pem
-        mode: 0440
+        mode: 0444
       - source: shibboleth_sp_signing_key
         target: /etc/shibboleth/sp_signing_key.pem
-        mode: 0440
+        uid: "899"
+        gid: "899"
+        mode: 0400
 
 configs:
   shibboleth_shib2_conf:

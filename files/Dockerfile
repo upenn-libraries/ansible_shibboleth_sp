@@ -3,7 +3,7 @@ FROM ubuntu:26.04
 ARG DEBIAN_FRONTEND="noninteractive"
 
 RUN apt-get update && \
-    apt-get -y install apache2 libapache2-mod-shib2 supervisor && \
+    apt-get -y install apache2 libapache2-mod-shib supervisor && \
     a2enmod ssl rewrite proxy_http proxy_wstunnel headers && \
     a2dissite 000-default.conf && \
     apt-get -y clean
